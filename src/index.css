@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    --primary: 175 70% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 215 25% 25%;
+
+    --muted: 210 15% 94%;
+    --muted-foreground: 215 15% 50%;
+
+    --accent: 175 60% 95%;
+    --accent-foreground: 175 70% 30%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 70% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 40 90% 50%;
+    --warning-foreground: 40 90% 15%;
+
+    --border: 214 20% 90%;
+    --input: 214 20% 90%;
+    --ring: 175 70% 40%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 25% 25%;
+    --sidebar-primary: 175 70% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 175 60% 95%;
+    --sidebar-accent-foreground: 175 70% 30%;
+    --sidebar-border: 214 20% 92%;
+    --sidebar-ring: 175 70% 40%;
+
+    /* Schedule-specific tokens */
+    --schedule-grid-border: 214 20% 92%;
+    --schedule-today: 175 60% 95%;
+    --schedule-header: 210 20% 97%;
+    --shift-shadow: 0 2px 8px -2px hsl(215 25% 15% / 0.1);
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 210 20% 95%;
+
+    --card: 220 20% 13%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 220 20% 13%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 175 65% 50%;
+    --primary-foreground: 220 20% 10%;
+
+    --secondary: 220 15% 20%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 215 15% 60%;
+
+    --accent: 175 40% 20%;
+    --accent-foreground: 175 65% 70%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 60% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 40 80% 50%;
+    --warning-foreground: 40 90% 10%;
+
+    --border: 220 15% 22%;
+    --input: 220 15% 22%;
+    --ring: 175 65% 50%;
+
+    --sidebar-background: 220 20% 12%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 175 65% 50%;
+    --sidebar-primary-foreground: 220 20% 10%;
+    --sidebar-accent: 175 40% 18%;
+    --sidebar-accent-foreground: 175 65% 70%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 175 65% 50%;
+
+    --schedule-grid-border: 220 15% 22%;
+    --schedule-today: 175 40% 18%;
+    --schedule-header: 220 20% 15%;
+    --shift-shadow: 0 2px 8px -2px hsl(0 0% 0% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer utilities {
+  .schedule-grid {
+    @apply grid gap-px bg-schedule-grid-border;
+  }
+
+  .schedule-cell {
+    @apply bg-card min-h-[80px] p-2;
+  }
+
+  .shift-card {
+    @apply rounded-lg p-2 text-sm font-medium shadow-sm transition-all duration-200;
+    box-shadow: var(--shift-shadow);
+  }
+
+  .shift-card:hover {
+    @apply scale-[1.02];
+  }
+
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+
+  .print-only {
+    @apply hidden print:block;
+  }
+
+  .no-print {
+    @apply print:hidden;
+  }
+}
+
+@media print {
+  body {
+    @apply bg-white text-black;
+  }
+
+  .shift-card {
+    @apply shadow-none border border-gray-300;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
